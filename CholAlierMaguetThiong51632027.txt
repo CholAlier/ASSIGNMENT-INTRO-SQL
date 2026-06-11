@@ -1,0 +1,907 @@
+Name: Chol Alier Maguet Thiong
+Student ID: 51632027
+Cohort:C
+
+Database Systems Assignment
+
+
+QUESTION 1
+
+
+
+MariaDB [(none)]> create database EliteVideoDB;
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [(none)]> use EliteVideoDB;
+Database changed
+MariaDB [EliteVideoDB]> /* PRICE */
+MariaDB [EliteVideoDB]> CREATE TABLE PRICE (
+    ->     PRICE_CODE INT PRIMARY KEY,
+    ->     PRICE_DESCRIPTION VARCHAR(50),
+    ->     PRICE_RENTFEE DECIMAL(6,2),
+    ->     PRICE_DAILYLATEFEE DECIMAL(6,2)
+    -> );
+Query OK, 0 rows affected (0.014 sec)
+
+MariaDB [EliteVideoDB]> /* 2. MEMBERSHIP */
+MariaDB [EliteVideoDB]>
+MariaDB [EliteVideoDB]> CREATE TABLE MEMBERSHIP (
+    ->     MEM_NUM INT PRIMARY KEY,
+    ->     MEM_FNAME VARCHAR(30),
+    ->     MEM_LNAME VARCHAR(30),
+    ->     MEM_STREET VARCHAR(50),
+    ->     MEM_CITY VARCHAR(30),
+    ->     MEM_STATE VARCHAR(20),
+    ->     MEM_ZIP VARCHAR(10),
+    ->     MEM_BALANCE DECIMAL(8,2)
+    -> );
+Query OK, 0 rows affected (0.048 sec)
+
+MariaDB [EliteVideoDB]> /* 3. MOVIE */
+MariaDB [EliteVideoDB]>
+MariaDB [EliteVideoDB]> CREATE TABLE MOVIE (
+    ->     MOVIE_NUM INT PRIMARY KEY,
+    ->     Movie_Name VARCHAR(100),
+    ->     MOVIE_YEAR INT,
+    ->     MOVIE_COST DECIMAL(8,2),
+    ->     MOVIE_GENRE VARCHAR(30),
+    ->     PRICE_CODE INT,
+    ->     FOREIGN KEY (PRICE_CODE)
+    ->         REFERENCES PRICE(PRICE_CODE)
+    -> );
+Query OK, 0 rows affected (0.068 sec)
+
+MariaDB [EliteVideoDB]> /* 4. VIDEO */
+MariaDB [EliteVideoDB]>
+MariaDB [EliteVideoDB]> CREATE TABLE VIDEO (
+    ->     VID_NUM INT PRIMARY KEY,
+    ->     VID_INDATE DATE,
+    ->     MOVIE_NUM INT,
+    ->     FOREIGN KEY (MOVIE_NUM)
+    ->         REFERENCES MOVIE(MOVIE_NUM)
+    -> );
+Query OK, 0 rows affected (0.024 sec)
+
+MariaDB [EliteVideoDB]> /* 5. RENTAL */
+MariaDB [EliteVideoDB]>
+MariaDB [EliteVideoDB]> CREATE TABLE RENTAL (
+    ->     RENT_NUM INT PRIMARY KEY,
+    ->     RENT_DATE DATE,
+    ->     MEM_NUM INT,
+    ->     FOREIGN KEY (MEM_NUM)
+    ->         REFERENCES MEMBERSHIP(MEM_NUM)
+    -> );
+Query OK, 0 rows affected (0.087 sec)
+
+MariaDB [EliteVideoDB]> /* 6. DETAILRENTAL */
+MariaDB [EliteVideoDB]>
+MariaDB [EliteVideoDB]> CREATE TABLE DETAILRENTAL (
+    ->     RENT_NUM INT,
+    ->     VID_NUM INT,
+    ->     DETAIL_FEE DECIMAL(6,2),
+    ->     DETAIL_DUEDATE DATE,
+    ->     DETAIL_RETURNDATE DATE,
+    ->     DETAIL_DAILYLATEFEE DECIMAL(6,2),
+    ->
+    ->     PRIMARY KEY (RENT_NUM, VID_NUM),
+    ->
+    ->     FOREIGN KEY (RENT_NUM)
+    ->         REFERENCES RENTAL(RENT_NUM),
+    ->
+    ->     FOREIGN KEY (VID_NUM)
+    ->         REFERENCES VIDEO(VID_NUM)
+    -> );
+Query OK, 0 rows affected (0.081 sec)
+
+
+QUESTION 2
+
+#INSERING INTO PRICE table
+
+INSERT INTO PRICE VALUES (1,'Standard',2.00,1.00);
+INSERT INTO PRICE VALUES (2,'New Release',3.50,3.00);
+INSERT INTO PRICE VALUES (3,'Discount',1.50,1.00);
+INSERT INTO PRICE VALUES (4,'Weekly Special',1.00,0.50);
+
+
+#INSERTING INTO MOVIE table
+
+
+INSERT INTO MOVIE VALUES (1234,'The Cesar Family Christmas',2014,39.95,'FAMILY',2);
+
+INSERT INTO MOVIE VALUES (1235,'Smokey Mountain Wildlife',2011,59.95,'ACTION',1);
+
+INSERT INTO MOVIE VALUES (1236,'Richard Goodhope',2015,59.95,'DRAMA',2);
+
+INSERT INTO MOVIE VALUES (1237,'Beatnik Fever',2014,29.95,'COMEDY',2);
+
+INSERT INTO MOVIE VALUES (1238,'Constant Companion',2015,89.95,'DRAMA',1);
+
+INSERT INTO MOVIE VALUES (1239,'Where Hope Dies',2005,25.49,'DRAMA',3);
+
+INSERT INTO MOVIE VALUES (1245,'Time to Burn',2012,45.49,'ACTION',1);
+
+INSERT INTO MOVIE VALUES (1246,'What He Doesn''t Know',2013,58.29,'COMEDY',1);
+
+
+
+
+#INSERTING INTO MEMBERSHIP table
+
+
+
+INSERT INTO MEMBERSHIP VALUES
+(102,'Tami','Dawson','2632 Takli Circle','Norene','TN','37136',11);
+
+INSERT INTO MEMBERSHIP VALUES
+(103,'Curt','Knight','4025 Cornell Court','Flatgap','KY','41219',6);
+
+INSERT INTO MEMBERSHIP VALUES
+(104,'Jamal','Melendez','788 East 145th Avenue','Quebeck','TN','38579',0);
+
+INSERT INTO MEMBERSHIP VALUES
+(105,'Iva','Mcclain','6045 Musket Ball Circle','Summit','KY','42783',15);
+
+INSERT INTO MEMBERSHIP VALUES
+(106,'Miranda','Parks','4469 Maxwell Place','Germantown','TN','38183',0);
+
+INSERT INTO MEMBERSHIP VALUES
+(107,'Rosario','Elliott','7578 Danner Avenue','Columbia','TN','38402',5);
+
+INSERT INTO MEMBERSHIP VALUES
+(108,'Mattie','Guy','4390 Evergreen Street','Lily','KY','40740',0);
+
+INSERT INTO MEMBERSHIP VALUES
+(109,'Clint','Ochoa','1711 Elm Street','Greenville','TN','37745',10);
+
+INSERT INTO MEMBERSHIP VALUES
+(110,'Lewis','Rosales','4524 Southwind Circle','Counce','TN','38326',0);
+
+INSERT INTO MEMBERSHIP VALUES
+(111,'Stacy','Mann','2789 East Cook Avenue','Murfreesboro','TN','37132',8);
+
+INSERT INTO MEMBERSHIP VALUES
+(112,'Luis','Trujillo','7267 Melvin Avenue','Heiskell','TN','37754',3);
+
+INSERT INTO MEMBERSHIP VALUES
+(113,'Minnie','Gonzales','6430 Vasili Drive','Williston','TN','38076',0);
+
+
+
+#INSERTING INTO RENTAL table
+
+
+INSERT INTO RENTAL VALUES (1001,'2016-03-01',103);
+INSERT INTO RENTAL VALUES (1002,'2016-03-01',105);
+INSERT INTO RENTAL VALUES (1003,'2016-03-02',102);
+INSERT INTO RENTAL VALUES (1004,'2016-03-02',110);
+INSERT INTO RENTAL VALUES (1005,'2016-03-02',111);
+INSERT INTO RENTAL VALUES (1006,'2016-03-02',107);
+INSERT INTO RENTAL VALUES (1007,'2016-03-02',104);
+INSERT INTO RENTAL VALUES (1008,'2016-03-03',105);
+INSERT INTO RENTAL VALUES (1009,'2016-03-03',111);
+
+
+#INSERTING INTO VIDEO table
+
+
+
+INSERT INTO VIDEO VALUES (54321,'2015-06-18',1234);
+INSERT INTO VIDEO VALUES (54324,'2015-06-18',1234);
+INSERT INTO VIDEO VALUES (54325,'2015-06-18',1234);
+
+INSERT INTO VIDEO VALUES (34341,'2014-01-22',1235);
+INSERT INTO VIDEO VALUES (34342,'2014-01-22',1235);
+
+INSERT INTO VIDEO VALUES (34366,'2016-03-02',1236);
+INSERT INTO VIDEO VALUES (34367,'2016-03-02',1236);
+INSERT INTO VIDEO VALUES (34368,'2016-03-02',1236);
+INSERT INTO VIDEO VALUES (34369,'2016-03-02',1236);
+
+INSERT INTO VIDEO VALUES (44392,'2015-10-21',1237);
+INSERT INTO VIDEO VALUES (44397,'2015-10-21',1237);
+
+INSERT INTO VIDEO VALUES (59237,'2016-02-14',1237);
+
+INSERT INTO VIDEO VALUES (61388,'2014-01-25',1239);
+
+INSERT INTO VIDEO VALUES (61353,'2013-01-28',1245);
+INSERT INTO VIDEO VALUES (61354,'2013-01-28',1245);
+
+INSERT INTO VIDEO VALUES (61367,'2015-07-30',1246);
+INSERT INTO VIDEO VALUES (61369,'2015-07-30',1246);
+
+
+
+
+
+#INSERTING INTO DETAILRENTAL table
+
+
+
+
+INSERT INTO DETAILRENTAL VALUES
+(1001,34342,2.00,'2016-03-04','2016-03-02',2.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1001,61353,0.00,'2016-03-04','2016-03-03',1.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1002,59237,3.50,'2016-03-04','2016-03-04',3.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1003,54325,3.50,'2016-03-04','2016-03-09',3.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1003,61369,2.00,'2016-03-06','2016-03-09',1.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1003,61388,0.00,'2016-03-06','2016-03-09',1.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1004,44392,3.50,'2016-03-05','2016-03-07',3.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1004,34367,3.50,'2016-03-05','2016-03-07',3.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1004,34341,2.00,'2016-03-07','2016-03-07',1.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1005,34342,2.00,'2016-03-07','2016-03-05',1.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1005,44397,3.50,'2016-03-05','2016-03-05',3.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1006,34366,3.50,'2016-03-05','2016-03-04',3.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1006,61367,2.00,'2016-03-07',NULL,1.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1007,34368,3.50,'2016-03-05',NULL,3.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1008,34369,3.50,'2016-03-05','2016-03-05',3.00);
+
+INSERT INTO DETAILRENTAL VALUES
+(1009,54324,3.50,'2016-03-05',NULL,3.00);
+
+
+
+
+
+
+
+QUESTION 3
+
+
+Before:
+
+
+
+MariaDB [elitevideodb]> select * from MOVIE
+    -> where Movie_Num=1245;
++-----------+--------------+------------+------------+-------------+------------+
+| MOVIE_NUM | Movie_Name  | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+--------------+------------+------------+-------------+------------+
+|      1245 | Time to Burn |       2012 |      45.49 | ACTION      |          1 |
++-----------+--------------+------------+------------+-------------+------------+
+1 row in set (0.001 sec)
+
+
+
+After:
+
+ariaDB [elitevideodb]> UPDATE MOVIE
+    -> Set  Movie_Year = 2010
+    -> where  Movie_Num = 1245;
+Query OK, 1 row affected (0.013 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+MariaDB [elitevideodb]> select * from movie;
++-----------+----------------------------+------------+------------+-------------+------------+
+| MOVIE_NUM | Movie_Name               | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+----------------------------+------------+------------+-------------+------------+
+|      1234 | The Cesar Family Christmas |       2014 |      39.95 | FAMILY      |          2 |
+|      1235 | Smokey Mountain Wildlife   |       2011 |      59.95 | ACTION      |          1 |
+|      1236 | Richard Goodhope           |       2015 |      59.95 | DRAMA       |          2 |
+|      1237 | Beatnik Fever              |       2014 |      29.95 | COMEDY      |          2 |
+|      1238 | Constant Companion         |       2015 |      89.95 | DRAMA       |          1 |
+|      1239 | Where Hope Dies            |       2005 |      25.49 | DRAMA       |          3 |
+|      1245 | Time to Burn               |       2010 |      45.49 | ACTION      |          1 |
+|      1246 | What He Doesn't Know       |       2013 |      58.29 | COMEDY      |          1 |
++-----------+----------------------------+------------+------------+-------------+------------+
+8 rows in set (0.001 sec)
+
+
+
+QUESTION 4
+
+Before:
+
+
+
+MariaDB [elitevideodb]> Select Movie_Num, Movie_Name, Movie_Genre, Price_Code
+    -> FROM MOVIE
+    -> WHERE Movie_Genre = 'ACTION';
++-----------+--------------------------+-------------+------------+
+| Movie_Num | Movie_Name               | Movie_Genre | Price_Code |
++-----------+--------------------------+-------------+------------+
+|      1235 | Smokey Mountain Wildlife | ACTION      |          1 |
+|      1245 | Time to Burn             | ACTION      |          1 |
++-----------+--------------------------+-------------+------------+
+2 rows in set (0.001 sec)
+
+
+After:
+
+MariaDB [elitevideodb]> update MOVIE
+    -> Set  Price_Code = 3
+    -> Where  Movie_Genre = 'ACTION';
+Query OK, 2 rows affected (0.079 sec)
+Rows matched: 2  Changed: 2  Warnings: 0
+
+MariaDB [elitevideodb]> select * from MOVIE;
++-----------+----------------------------+------------+------------+-------------+------------+
+| MOVIE_NUM | Movie_Name                 | MOVIE_YEAR | MOVIE_COST | MOVIE_GENRE | PRICE_CODE |
++-----------+----------------------------+------------+------------+-------------+------------+
+|      1234 | The Cesar Family Christmas |       2014 |      39.95 | FAMILY      |          2 |
+|      1235 | Smokey Mountain Wildlife   |       2011 |      59.95 | ACTION      |          3 |
+|      1236 | Richard Goodhope           |       2015 |      59.95 | DRAMA       |          2 |
+|      1237 | Beatnik Fever              |       2014 |      29.95 | COMEDY      |          2 |
+|      1238 | Constant Companion         |       2015 |      89.95 | DRAMA       |          1 |
+|      1239 | Where Hope Dies            |       2005 |      25.49 | DRAMA       |          3 |
+|      1245 | Time to Burn               |       2010 |      45.49 | ACTION      |          3 |
+|      1246 | What He Doesn't Know       |       2013 |      58.29 | COMEDY      |          1 |
++-----------+----------------------------+------------+------------+-------------+------------+
+8 rows in set (0.001 sec)
+
+
+QUESTION 5
+
+Before:
+
+
+MariaDB [elitevideodb]> select * from price;
++------------+-------------------+---------------+--------------------+
+| PRICE_CODE | PRICE_DESCRIPTION | PRICE_RENTFEE | PRICE_DAILYLATEFEE |
++------------+-------------------+---------------+--------------------+
+|          1 | Standard          |          2.00 |               1.00 |
+|          2 | New Release       |          3.50 |               3.00 |
+|          3 | Discount          |          1.50 |               1.00 |
+|          4 | Weekly Special    |          1.00 |               0.50 |
++------------+-------------------+---------------+--------------------+
+4 rows in set (0.071 sec)
+
+
+After:
+
+
+MariaDB [elitevideodb]> update  PRICE
+    -> Set Price_Rentfee = Price_Rentfee + 0.50;
+Query OK, 4 rows affected (0.013 sec)
+Rows matched: 4  Changed: 4  Warnings: 0
+
+MariaDB [elitevideodb]> select * from PRICE;
++------------+-------------------+---------------+--------------------+
+| PRICE_CODE | PRICE_DESCRIPTION | PRICE_RENTFEE | PRICE_DAILYLATEFEE |
++------------+-------------------+---------------+--------------------+
+|          1 | Standard          |          2.50 |               1.00 |
+|          2 | New Release       |          4.00 |               3.00 |
+|          3 | Discount          |          2.00 |               1.00 |
+|          4 | Weekly Special    |          1.50 |               0.50 |
++------------+-------------------+---------------+--------------------+
+4 rows in set (0.001 sec)
+
+
+
+QUESTION 6
+
+
+MariaDB [elitevideodb]> select  movie_Name, Movie_Year, Movie_Genre
+    -> from MOVIE;
++----------------------------+------------+-------------+
+| movie_Name                 | Movie_Year | Movie_Genre |
++----------------------------+------------+-------------+
+| The Cesar Family Christmas |       2014 | FAMILY      |
+| Smokey Mountain Wildlife   |       2011 | ACTION      |
+| Richard Goodhope           |       2015 | DRAMA       |
+| Beatnik Fever              |       2014 | COMEDY      |
+| Constant Companion         |       2015 | DRAMA       |
+| Where Hope Dies            |       2005 | DRAMA       |
+| Time to Burn               |       2010 | ACTION      |
+| What He Doesn't Know       |       2013 | COMEDY      |
++----------------------------+------------+-------------+
+8 rows in set (0.001 sec)
+
+
+
+QUESTION 7
+
+MariaDB [elitevideodb]> select Movie_Year,Movie_Name,Movie_Cost
+    -> from movie
+    -> order by Movie_Year DESC;
++------------+----------------------------+------------+
+| Movie_Year | Movie_Name                 | Movie_Cost |
++------------+----------------------------+------------+
+|       2015 | Richard Goodhope           |      59.95 |
+|       2015 | Constant Companion         |      89.95 |
+|       2014 | The Cesar Family Christmas |      39.95 |
+|       2014 | Beatnik Fever              |      29.95 |
+|       2013 | What He Doesn't Know       |      58.29 |
+|       2011 | Smokey Mountain Wildlife   |      59.95 |
+|       2010 | Time to Burn               |      45.49 |
+|       2005 | Where Hope Dies            |      25.49 |
++------------+----------------------------+------------+
+8 rows in set (0.003 sec)
+
+
+
+Question 8
+
+
+
+
+MariaDB [elitevideodb]> select Movie_Name, Movie_Year, Movie_Genre
+    -> from  MOVIE
+    -> ORDER BY Movie_Genre ASC, Movie_Year DESC;
++----------------------------+------------+-------------+
+| Movie_Name                 | Movie_Year | Movie_Genre |
++----------------------------+------------+-------------+
+| Smokey Mountain Wildlife   |       2011 | ACTION      |
+| Time to Burn               |       2010 | ACTION      |
+| Beatnik Fever              |       2014 | COMEDY      |
+| What He Doesn't Know       |       2013 | COMEDY      |
+| Richard Goodhope           |       2015 | DRAMA       |
+| Constant Companion         |       2015 | DRAMA       |
+| Where Hope Dies            |       2005 | DRAMA       |
+| The Cesar Family Christmas |       2014 | FAMILY      |
++----------------------------+------------+-------------+
+8 rows in set (0.006 sec)
+
+
+QUESTION 9
+
+
+
+MariaDB [elitevideodb]> select MOVIE_NUM,Movie_Name,PRICE_CODE
+    -> from MOVIE
+    -> where Movie_Name like 'R%';
++-----------+------------------+------------+
+| MOVIE_NUM | Movie_Name       | PRICE_CODE |
++-----------+------------------+------------+
+|      1236 | Richard Goodhope |          2 |
++-----------+------------------+------------+
+1 row in set (0.004 sec)
+
+
+
+
+QUESTION 10
+
+
+
+MariaDB [elitevideodb]> select Movie_Name,MOVIE_YEAR,MOVIE_COST
+    -> from movie
+    -> where Movie_Name like '%hope%';
++------------------+------------+------------+
+| Movie_Name       | MOVIE_YEAR | MOVIE_COST |
++------------------+------------+------------+
+| Richard Goodhope |       2015 |      59.95 |
+| Where Hope Dies  |       2005 |      25.49 |
++------------------+------------+------------+
+2 rows in set (0.001 sec)
+
+
+
+
+QUESTION 11
+
+
+MariaDB [elitevideodb]> select  Movie_Name, Movie_Year, Movie_Genre
+    -> from MOVIE
+    -> where  Movie_Genre = 'ACTION';
++--------------------------+------------+-------------+
+| Movie_Name               | Movie_Year | Movie_Genre |
++--------------------------+------------+-------------+
+| Smokey Mountain Wildlife |       2011 | ACTION      |
+| Time to Burn             |       2010 | ACTION      |
++--------------------------+------------+-------------+
+2 rows in set (0.001 sec)
+
+
+
+
+Question 12
+
+
+
+
+MariaDB [elitevideodb]> select MOVIE_NUM,Movie_Name,MOVIE_COST
+    -> from movie
+    -> where MOVIE_COST>40;
++-----------+--------------------------+------------+
+| MOVIE_NUM | Movie_Name               | MOVIE_COST |
++-----------+--------------------------+------------+
+|      1235 | Smokey Mountain Wildlife |      59.95 |
+|      1236 | Richard Goodhope         |      59.95 |
+|      1238 | Constant Companion       |      89.95 |
+|      1245 | Time to Burn             |      45.49 |
+|      1246 | What He Doesn't Know     |      58.29 |
++-----------+--------------------------+------------+
+5 rows in set (0.004 sec)
+
+
+
+
+QUESTION 13
+
+
+MariaDB [elitevideodb]> select  MOVIE_NUM, Movie_Name, MOVIE_COST, Movie_Genre
+    -> from  movie
+    -> where  Movie_Genre IN ('ACTION', 'COMEDY')
+    ->   and  MOVIE_COST < 50
+    -> orderby  Movie_Genre ASC;
++-----------+---------------+------------+-------------+
+| MOVIE_NUM | Movie_Name    | MOVIE_COST | Movie_Genre |
++-----------+---------------+------------+-------------+
+|      1245 | Time to Burn  |      45.49 | ACTION      |
+|      1237 | Beatnik Fever |      29.95 | COMEDY      |
++-----------+---------------+------------+-------------+
+2 rows in set (0.001 sec)
+
+
+QUESTION 14
+MariaDB [elitevideodb]> select  MEM_NUM,
+    ->        concat(MEM_FNAME, ' ', MEM_LNAME) as  MEMBER_NAME,
+    ->        MEM_STREET,
+    ->        MEM_STATE,
+    ->        MEM_BALANCE
+    -> from  MEMBERSHIP
+    -> where  MEM_STATE = 'TN'
+    ->   and  MEM_BALANCE < 5
+    ->   and  MEM_STREET LIKE '%Avenue';
++---------+----------------+-----------------------+-----------+-------------+
+| MEM_NUM | MEMBER_NAME    | MEM_STREET            | MEM_STATE | MEM_BALANCE |
++---------+----------------+-----------------------+-----------+-------------+
+|     104 | Jamal Melendez | 788 East 145th Avenue | TN        |        0.00 |
+|     112 | Luis Trujillo  | 7267 Melvin Avenue    | TN        |        3.00 |
++---------+----------------+-----------------------+-----------+-------------+
+2 rows in set (0.010 sec)
+
+
+
+QUESTION 15
+
+
+MariaDB [elitevideodb]> select Movie_Genre,count(*) AS Number_of_movies
+    -> from MOVIE
+    -> group by Movie_Genre;
++-------------+------------------+
+| Movie_Genre | Number_of_movies |
++-------------+------------------+
+| ACTION      |                2 |
+| COMEDY      |                2 |
+| DRAMA       |                3 |
+| FAMILY      |                1 |
++-------------+------------------+
+4 rows in set (0.002 sec)
+
+
+QUESTION 16
+
+
+MariaDB [elitevideodb]> select AVG(MOVIE_COST) as AVG_cost
+    -> from MOVIE;
++-----------+
+| AVG_cost  |
++-----------+
+| 51.127500 |
++-----------+
+1 row in set (0.001 sec)
+
+
+QUESTION 17
+
+
+
+MariaDB [elitevideodb]> select Movie_Genre,AVG(MOVIE_COST) as AG_cost
+    -> from MOVIE
+    -> group by Movie_Genre;
++-------------+-----------+
+| Movie_Genre | AG_cost   |
++-------------+-----------+
+| ACTION      | 52.720000 |
+| COMEDY      | 44.120000 |
+| DRAMA       | 58.463333 |
+| FAMILY      | 39.950000 |
++-------------+-----------+
+4 rows in set (0.005 sec)
+
+
+
+QUESTION 18
+
+
+MariaDB [elitevideodb]> SELECT m.Movie_Name,
+    ->        m.Movie_Genre,
+    ->        p.PRICE_DESCRIPTION,
+    ->        p.PRICE_RENTFEE
+    -> FROM movie AS m
+    -> JOIN price AS p
+    ->     ON m.Price_Code = p.PRICE_CODE;
++----------------------------+-------------+-------------------+---------------+
+| Movie_Name                 | Movie_Genre | PRICE_DESCRIPTION | PRICE_RENTFEE |
++----------------------------+-------------+-------------------+---------------+
+| The Cesar Family Christmas | FAMILY      | New Release       |          4.00 |
+| Smokey Mountain Wildlife   | ACTION      | Discount          |          2.00 |
+| Richard Goodhope           | DRAMA       | New Release       |          4.00 |
+| Beatnik Fever              | COMEDY      | New Release       |          4.00 |
+| Constant Companion         | DRAMA       | Standard          |          2.50 |
+| Where Hope Dies            | DRAMA       | Discount          |          2.00 |
+| Time to Burn               | ACTION      | Discount          |          2.00 |
+| What He Doesn't Know       | COMEDY      | Standard          |          2.50 |
++----------------------------+-------------+-------------------+---------------+
+8 rows in set (0.001 sec)
+
+
+
+QUESTION 19
+
+
+MariaDB [elitevideodb]> select  m.Movie_Genre,
+    ->        AVG(p.PRICE_RENTFEE) AS Average_Rental_Fee
+    -> from  MOVIE  m
+    -> join  PRICE p
+    ->     on  m.Price_Code = p.PRICE_CODE
+    -> group by  m.Movie_Genre;
++-------------+--------------------+
+| Movie_Genre | Average_Rental_Fee |
++-------------+--------------------+
+| ACTION      |           2.000000 |
+| COMEDY      |           3.250000 |
+| DRAMA       |           2.833333 |
+| FAMILY      |           4.000000 |
++-------------+--------------------+
+4 rows in set (0.001 sec)
+
+
+
+
+QUESTION 20
+
+
+
+
+MariaDB [elitevideodb]> select  m.Movie_Name,
+    ->        m.Movie_COST / p.PRICE_RENTFEE AS Rentals_To_Break_Even
+    -> from  MOVIE m
+    -> join  PRICE p
+    ->     ON m.Price_Code = p.PRICE_CODE;
++----------------------------+-----------------------+
+| Movie_Name                 | Rentals_To_Break_Even |
++----------------------------+-----------------------+
+| The Cesar Family Christmas |              9.987500 |
+| Smokey Mountain Wildlife   |             29.975000 |
+| Richard Goodhope           |             14.987500 |
+| Beatnik Fever              |              7.487500 |
+| Constant Companion         |             35.980000 |
+| Where Hope Dies            |             12.745000 |
+| Time to Burn               |             22.745000 |
+| What He Doesn't Know       |             23.316000 |
++----------------------------+-----------------------+
+8 rows in set (0.003 sec)
+
+
+
+QUESTION 21
+
+
+
+MariaDB [elitevideodb]> select m.Movie_Name,
+    ->        m.Movie_Year
+    -> from MOVIE m
+    -> join PRICE p
+    ->     on m.Price_Code = p.PRICE_CODE;
++----------------------------+------------+
+| Movie_Name                 | Movie_Year |
++----------------------------+------------+
+| The Cesar Family Christmas |       2014 |
+| Smokey Mountain Wildlife   |       2011 |
+| Richard Goodhope           |       2015 |
+| Beatnik Fever              |       2014 |
+| Constant Companion         |       2015 |
+| Where Hope Dies            |       2005 |
+| Time to Burn               |       2010 |
+| What He Doesn't Know       |       2013 |
++----------------------------+------------+
+8 rows in set (0.001 sec)
+
+
+QUESTION 22
+
+
+MariaDB [elitevideodb]> select Movie_Name,Movie_Genre,Movie_COST
+    -> from MOVIE 
+    -> where Movie_COST between 44.99 AND 49.99;
++--------------+-------------+------------+
+| Movie_Name   | Movie_Genre | Movie_COST |
++--------------+-------------+------------+
+| Time to Burn | ACTION      |      45.49 |
++--------------+-------------+------------+
+1 row in set (0.000 sec)
+
+
+QUESTION 23
+
+
+
+MariaDB [elitevideodb]> SELECT m.Movie_Name,
+    ->        m.Movie_Genre,
+    ->        p.PRICE_DESCRIPTION,
+    ->        p.PRICE_RENTFEE
+    -> from  MOVIE m
+    -> join  PRICE p
+    ->     on m.Price_Code = p.PRICE_CODE
+    -> where m.Movie_Genre IN ('FAMILY', 'COMEDY', 'DRAMA');
++----------------------------+-------------+-------------------+---------------+
+| Movie_Name                 | Movie_Genre | PRICE_DESCRIPTION | PRICE_RENTFEE |
++----------------------------+-------------+-------------------+---------------+
+| The Cesar Family Christmas | FAMILY      | New Release       |          4.00 |
+| Richard Goodhope           | DRAMA       | New Release       |          4.00 |
+| Beatnik Fever              | COMEDY      | New Release       |          4.00 |
+| Constant Companion         | DRAMA       | Standard          |          2.50 |
+| Where Hope Dies            | DRAMA       | Discount          |          2.00 |
+| What He Doesn't Know       | COMEDY      | Standard          |          2.50 |
++----------------------------+-------------+-------------------+---------------+
+6 rows in set (0.001 sec)
+
+
+
+
+
+QUESTION 24
+
+
+
+
+MariaDB [elitevideodb]> SELECT m.MEM_NUM,
+    ->        m.MEM_FNAME,
+    ->        m.MEM_LNAME,
+    ->        m.MEM_BALANCE
+    -> FROM MEMBERSHIP m
+    -> join RENTAL r
+    ->     ON m.MEM_NUM = r.MEM_NUM;
++---------+-----------+-----------+-------------+
+| MEM_NUM | MEM_FNAME | MEM_LNAME | MEM_BALANCE |
++---------+-----------+-----------+-------------+
+|     102 | Tami      | Dawson    |       11.00 |
+|     103 | Curt      | Knight    |        6.00 |
+|     104 | Jamal     | Melendez  |        0.00 |
+|     105 | Iva       | Mcclain   |       15.00 |
+|     105 | Iva       | Mcclain   |       15.00 |
+|     107 | Rosario   | Elliott   |        5.00 |
+|     110 | Lewis     | Rosales   |        0.00 |
+|     111 | Stacy     | Mann      |        8.00 |
+|     111 | Stacy     | Mann      |        8.00 |
++---------+-----------+-----------+-------------+
+9 rows in set (0.002 sec)
+
+
+
+QUESTION 25
+
+
+
+
+MariaDB [elitevideodb]> SELECT MIN(m.MEM_BALANCE) AS Min_Balance,
+    ->        MAX(m.MEM_BALANCE) AS Max_Balance,
+    ->        AVG(m.MEM_BALANCE) AS Avg_Balance
+    -> from MEMBERSHIP m
+    -> JOIN RENTAL r
+    ->     on m.MEM_NUM = r.MEM_NUM;
++-------------+-------------+-------------+
+| Min_Balance | Max_Balance | Avg_Balance |
++-------------+-------------+-------------+
+|        0.00 |       15.00 |    7.555556 |
++-------------+-------------+-------------+
+1 row in set (0.004 sec)
+
+
+
+QUESTION 26
+
+
+
+
+MariaDB [elitevideodb]> SELECT r.RENT_NUM,
+    ->        r.RENT_DATE,
+    ->        d.VID_NUM,
+    ->        m.Movie_Name,
+    ->        d.DETAIL_DUEDATE,
+    ->        d.DETAIL_RETURNDATE
+    -> FROM RENTAL  r
+    -> join DETAILRENTAL d
+    ->     ON r.RENT_NUM = d.RENT_NUM
+    -> join VIDEO v
+    ->     ON d.VID_NUM = v.VID_NUM
+    -> join movie m
+    ->     on  v.Movie_Num = m.Movie_Num
+    -> where d.DETAIL_RETURNDATE > d.DETAIL_DUEDATE
+    -> order by r.RENT_NUM, m.Movie_Name;
++----------+------------+---------+----------------------------+----------------+-------------------+
+| RENT_NUM | RENT_DATE  | VID_NUM | Movie_Name                 | DETAIL_DUEDATE | DETAIL_RETURNDATE |
++----------+------------+---------+----------------------------+----------------+-------------------+
+|     1003 | 2016-03-02 |   54325 | The Cesar Family Christmas | 2016-03-04     | 2016-03-09        |
+|     1003 | 2016-03-02 |   61369 | What He Doesn't Know       | 2016-03-06     | 2016-03-09        |
+|     1003 | 2016-03-02 |   61388 | Where Hope Dies            | 2016-03-06     | 2016-03-09        |
+|     1004 | 2016-03-02 |   44392 | Beatnik Fever              | 2016-03-05     | 2016-03-07        |
+|     1004 | 2016-03-02 |   34367 | Richard Goodhope           | 2016-03-05     | 2016-03-07        |
++----------+------------+---------+----------------------------+----------------+-------------------+
+5 rows in set (0.004 sec)
+
+
+
+
+QUESTION 27
+
+
+
+MariaDB [elitevideodb]> select r.RENT_NUM,
+    ->        r.RENT_DATE,
+    ->        m.Movie_Name,
+    ->        d.DETAIL_FEE
+    -> FROM RENTAL  r
+    -> JOIN DETAILRENTAL d
+    ->     on r.RENT_NUM = d.RENT_NUM
+    -> JOIN video v
+    ->     ON d.VID_NUM = v.VID_NUM
+    -> JOIN MOVIE m
+    ->     on  v.Movie_Num = m.Movie_Num
+    -> where d.DETAIL_RETURNDATE <= d.DETAIL_DUEDATE;
++----------+------------+--------------------------+------------+
+| RENT_NUM | RENT_DATE  | Movie_Name               | DETAIL_FEE |
++----------+------------+--------------------------+------------+
+|     1001 | 2016-03-01 | Smokey Mountain Wildlife |       2.00 |
+|     1001 | 2016-03-01 | Time to Burn             |       0.00 |
+|     1002 | 2016-03-01 | Beatnik Fever            |       3.50 |
+|     1004 | 2016-03-02 | Smokey Mountain Wildlife |       2.00 |
+|     1005 | 2016-03-02 | Smokey Mountain Wildlife |       2.00 |
+|     1005 | 2016-03-02 | Beatnik Fever            |       3.50 |
+|     1006 | 2016-03-02 | Richard Goodhope         |       3.50 |
+|     1008 | 2016-03-03 | Richard Goodhope         |       3.50 |
++----------+------------+--------------------------+------------+
+8 rows in set (0.001 sec)
+
+
+
+QUESTION 28
+
+
+
+
+
+MariaDB [elitevideodb]> select m.Movie_Num,
+    ->        m.Movie_Genre,
+    ->        AVG(m.Movie_COST) over (PARTITION BY m.Movie_Genre) AS Avg_Genre_Cost,
+    ->        m.Movie_COST,
+    ->        ((m.Movie_COST - AVG(m.Movie_COST) over  (PARTITION BY m.Movie_Genre))
+    ->         / AVG(m.Movie_COST) OVER (PARTITION BY m.Movie_Genre)) * 100 AS Percent_Difference
+    -> from  MOVIE m;
++-----------+-------------+----------------+------------+--------------------+
+| Movie_Num | Movie_Genre | Avg_Genre_Cost | Movie_COST | Percent_Difference |
++-----------+-------------+----------------+------------+--------------------+
+|      1235 | ACTION      |      52.720000 |      59.95 |      13.7139605463 |
+|      1245 | ACTION      |      52.720000 |      45.49 |     -13.7139605463 |
+|      1246 | COMEDY      |      44.120000 |      58.29 |      32.1169537625 |
+|      1237 | COMEDY      |      44.120000 |      29.95 |     -32.1169537625 |
+|      1238 | DRAMA       |      58.463333 |      89.95 |      53.8571184227 |
+|      1236 | DRAMA       |      58.463333 |      59.95 |       2.5429043851 |
+|      1239 | DRAMA       |      58.463333 |      25.49 |     -56.4000228061 |
+|      1234 | FAMILY      |      39.950000 |      39.95 |       0.0000000000 |
++-----------+-------------+----------------+------------+--------------------+
+8 rows in set (0.011 sec)
+
+
+
